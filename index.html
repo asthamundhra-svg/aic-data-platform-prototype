@@ -33,6 +33,13 @@
   .ask-bar-top .al{font-family:var(--fm); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:500;}
   .ask-bar-top .as{font-size:11.5px; color:var(--muted-2);}
   .ask-qs{display:flex; flex-wrap:wrap; gap:8px;}
+  .ask-input-row{display:flex; gap:8px; margin-top:8px;}
+  .ask-input{flex:1; font-family:var(--f); font-size:12.5px; padding:8px 12px; border:1px solid var(--rule); border-radius:6px; color:var(--ink); background:#F8F9FA;}
+  .ask-input:focus{outline:none; border-color:var(--accent); background:#fff;}
+  .ask-btn{font-family:var(--f); font-size:12.5px; font-weight:500; padding:0 18px; border:none; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer;}
+  .ask-btn:hover{background:#1558B0;}
+  .ask-btn:disabled{background:var(--muted-2); cursor:default;}
+  .aa-lbl.pending{color:var(--muted-2);}
   .ask-q{display:flex; align-items:center; gap:7px; font-size:12px; color:var(--ink); background:#F8F9FA; border:1px solid var(--rule); border-radius:16px; padding:6px 12px 6px 6px; cursor:pointer;}
   .ask-q:hover{border-color:var(--accent); background:var(--accent-soft);}
   .ask-q.active{background:var(--accent); border-color:var(--accent); color:#fff;}
@@ -169,8 +176,12 @@
 </div>
 
 <div class="ask-bar">
-  <div class="ask-bar-top"><span class="al">Ask AIC</span><span class="as">— click a question to see the answer and the dashboard behind it</span></div>
+  <div class="ask-bar-top"><span class="al">Ask AIC</span><span class="as">— live AI analyst grounded in this data. Click a question or type your own.</span></div>
   <div class="ask-qs" id="ask-qs"></div>
+  <div class="ask-input-row">
+    <input type="text" id="ask-input" class="ask-input" placeholder="Ask about this mart…" onkeydown="if(event.key==='Enter'){askFreeText();}" />
+    <button class="ask-btn" id="ask-btn" onclick="askFreeText()">Ask</button>
+  </div>
   <div id="ask-answer-slot"></div>
 </div>
 
@@ -517,6 +528,27 @@ const ASK_QUESTIONS = [
 ];
 const TAG_COLOR = { OPS:'#4285F4', REV:'#34A853', FIN:'#EA4335', AI:'#A142F4' };
 
+/* Snapshot of every report's underlying illustrative dataset — sent to the live AI
+   endpoint so answers are grounded in the same numbers the dashboards show, instead
+   of the model guessing. Generic: works for any report shape without special-casing. */
+function buildContext(){
+  const snap = {};
+  Object.keys(REPORTS).forEach(id=>{
+    const rep = REPORTS[id];
+    const entry = { title:rep.title, tab:rep.tab, mart:rep.mart, decision:rep.decision };
+    Object.keys(rep).forEach(k=>{
+      if (k.startsWith('_')) return; // skip transient render-state fields (e.g. _self, _a)
+      if (typeof rep[k] !== 'function') entry[k] = rep[k];
+    });
+    entry.byAirport = {};
+    ['MCIA','BPIA','LIA','ALL','BOTH'].forEach(code=>{
+      try{ const d = rep.data(code); if (d!==undefined && d!==code) entry.byAirport[code] = d; }catch(e){}
+    });
+    snap[id] = entry;
+  });
+  return snap;
+}
+
 /* ============================= CHART HELPERS ============================= */
 
 const COLORS = { blue:'var(--blue)', green:'var(--green)', yellow:'var(--yellow)', red:'var(--red)', purple:'var(--purple)', teal:'var(--teal)' };
@@ -615,21 +647,107 @@ function askQuestion(i){
   currentAirport = q.airport;
   currentRange = q.range;
   document.querySelectorAll('.side-mart,.side-impact').forEach(n=>n.classList.toggle('active', n.dataset.mart===currentMart));
-  renderAskBar();
+  document.getElementById('ask-input').value = q.q;
   renderReport();
-  document.getElementById('ask-answer-slot').innerHTML = `
+  runAsk(q.q);
+}
+
+function askFreeText(){
+  const input = document.getElementById('ask-input');
+  const text = input.value.trim();
+  if(!text) return;
+  activeAsk = null;
+  renderAskBar();
+  runAsk(text);
+}
+
+async function runAsk(question){
+  const btn = document.getElementById('ask-btn');
+  const slot = document.getElementById('ask-answer-slot');
+  btn.disabled = true;
+  slot.innerHTML = `
     <div class="ask-answer">
       <span class="aa-icon">&#10022;</span>
       <div class="aa-body">
-        <div class="aa-lbl">AI analyst</div>
-        <div class="aa-q">${q.q}</div>
-        ${q.a}
+        <div class="aa-lbl pending">AI analyst — thinking…</div>
+        <div class="aa-q">${question}</div>
       </div>
-      <span class="aa-close" onclick="clearAsk(event)">Dismiss &times;</span>
     </div>`;
+  try{
+    const res = await fetch('/api/ask', {
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body: JSON.stringify({ question, mart: currentMart, context: buildContext() })
+    });
+    const json = await res.json().catch(()=>({}));
+    if(!res.ok || json.error){
+      slot.innerHTML = `
+        <div class="ask-answer">
+          <span class="aa-icon">&#10022;</span>
+          <div class="aa-body">
+            <div class="aa-lbl pending">AI analyst — not available</div>
+            <div class="aa-q">${question}</div>
+            ${(json && json.error) || 'Live AI is not configured on this deployment yet — add GROQ_API_KEY in Vercel project settings.'}
+          </div>
+          <span class="aa-close" onclick="clearAsk(event)">Dismiss &times;</span>
+        </div>`;
+      return;
+    }
+    const { answer, nav } = parseAskResponse(json.raw || '');
+    if(nav && nav.mart && REPORTS[nav.report]){
+      currentMart = nav.mart;
+      currentReport = nav.report;
+      const opts = REPORTS[nav.report].airportOptions || [];
+      currentAirport = (nav.airport && opts.some(o=>o.v===nav.airport)) ? nav.airport : REPORTS[nav.report].defaultAirport;
+      document.querySelectorAll('.side-mart,.side-impact').forEach(n=>n.classList.toggle('active', n.dataset.mart===currentMart));
+      renderReport();
+    }
+    renderAskBar();
+    document.getElementById('ask-answer-slot').innerHTML = `
+      <div class="ask-answer">
+        <span class="aa-icon">&#10022;</span>
+        <div class="aa-body">
+          <div class="aa-lbl">AI analyst</div>
+          <div class="aa-q">${question}</div>
+          ${answer}
+        </div>
+        <span class="aa-close" onclick="clearAsk(event)">Dismiss &times;</span>
+      </div>`;
+  } catch(e){
+    slot.innerHTML = `
+      <div class="ask-answer">
+        <span class="aa-icon">&#10022;</span>
+        <div class="aa-body">
+          <div class="aa-lbl pending">AI analyst — not available</div>
+          <div class="aa-q">${question}</div>
+          Could not reach the live AI endpoint from this preview. This feature needs to run on the deployed Vercel URL with GROQ_API_KEY configured.
+        </div>
+        <span class="aa-close" onclick="clearAsk(event)">Dismiss &times;</span>
+      </div>`;
+  } finally {
+    btn.disabled = false;
+  }
 }
 
-function clearAsk(e){ if(e) e.stopPropagation(); activeAsk=null; renderAskBar(); document.getElementById('ask-answer-slot').innerHTML=''; }
+function parseAskResponse(raw){
+  let answer = raw.trim();
+  let nav = null;
+  const m = raw.match(/\{[^{}]*"mart"[^{}]*\}\s*$/);
+  if(m){
+    try{ nav = JSON.parse(m[0]); answer = raw.slice(0, m.index).trim(); }catch(e){}
+  }
+  answer = answer.replace(/\n+/g,'<br>');
+  return { answer, nav };
+}
+
+function clearAsk(e){
+  if(e) e.stopPropagation();
+  activeAsk=null;
+  const input = document.getElementById('ask-input');
+  if(input) input.value='';
+  renderAskBar();
+  document.getElementById('ask-answer-slot').innerHTML='';
+}
 
 function setMart(martId){
   currentMart = martId;
