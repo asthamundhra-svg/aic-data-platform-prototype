@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AIC Airports — Looker Studio Prototype</title>
+<title>AIC Airports — Data &amp; Analytics Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -27,6 +27,23 @@
   .devx-strip .dot{width:6px; height:6px; border-radius:50%; background:var(--accent);}
   .devx-strip .pill{font-family:var(--fm); font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--rule); border-radius:999px; padding:3px 10px;}
 
+  /* ask AIC bar */
+  .ask-bar{background:#fff; border-bottom:1px solid var(--rule); padding:10px 20px;}
+  .ask-bar-top{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+  .ask-bar-top .al{font-family:var(--fm); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:500;}
+  .ask-bar-top .as{font-size:11.5px; color:var(--muted-2);}
+  .ask-qs{display:flex; flex-wrap:wrap; gap:8px;}
+  .ask-q{display:flex; align-items:center; gap:7px; font-size:12px; color:var(--ink); background:#F8F9FA; border:1px solid var(--rule); border-radius:16px; padding:6px 12px 6px 6px; cursor:pointer;}
+  .ask-q:hover{border-color:var(--accent); background:var(--accent-soft);}
+  .ask-q.active{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .ask-q .qtag{font-family:var(--fm); font-size:9px; letter-spacing:.04em; padding:3px 7px; border-radius:12px; color:#fff; text-transform:uppercase;}
+  .ask-q.active .qtag{background:rgba(255,255,255,.25);}
+  .ask-answer{margin-top:10px; padding:12px 18px; background:var(--accent-soft); border:1px solid #C7DAFB; border-radius:8px; font-size:12.5px; color:var(--ink); line-height:1.55; display:flex; gap:12px; align-items:flex-start;}
+  .ask-answer .aa-icon{font-family:var(--fm); color:var(--accent); font-size:15px; margin-top:1px;}
+  .ask-answer .aa-body .aa-q{font-weight:500; margin-bottom:4px;}
+  .ask-answer .aa-body .aa-lbl{font-family:var(--fm); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:3px;}
+  .ask-answer .aa-close{margin-left:auto; cursor:pointer; color:var(--muted-2); font-family:var(--fm); font-size:11px;}
+
   /* shell */
   .shell{display:grid; grid-template-columns:224px 1fr; min-height:calc(100vh - 37px);}
   .sidebar{background:var(--sidebar); border-right:1px solid var(--rule); padding:14px 0;}
@@ -47,14 +64,11 @@
   .view{display:none;}
   .view.active{display:block;}
 
-  /* report header (looker chrome) */
+  /* report header */
   .rpt-header{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; background:#fff; border-bottom:1px solid var(--rule);}
   .rpt-title{font-size:18px; font-weight:500; color:var(--ink);}
   .rpt-title .phase-tag{font-family:var(--fm); font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--rule); border-radius:4px; padding:2px 7px; margin-left:10px; vertical-align:middle;}
   .rpt-title .phase-tag.p2{color:#B26A00; border-color:#F5C77E; background:#FEF7E0;}
-  .rpt-actions{display:flex; gap:8px;}
-  .rpt-btn{font-size:12.5px; color:var(--muted); border:1px solid var(--rule); border-radius:4px; padding:6px 14px; background:#fff;}
-  .rpt-btn.primary{color:#fff; background:var(--accent); border-color:var(--accent);}
 
   /* page tabs */
   .page-tabs{display:flex; gap:4px; padding:0 20px; background:#fff; border-bottom:1px solid var(--rule); overflow-x:auto;}
@@ -64,22 +78,12 @@
 
   /* filter bar */
   .filter-bar{display:flex; align-items:center; gap:10px; padding:10px 20px; background:#fff; border-bottom:1px solid var(--rule); flex-wrap:wrap;}
-  .fctrl{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink); border:1px solid var(--rule); border-radius:4px; padding:6px 10px; background:#fff;}
+  .fctrl{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink); border:1px solid var(--rule); border-radius:4px; padding:5px 8px 5px 10px; background:#fff;}
   .fctrl .fl{color:var(--muted-2); font-size:10px; text-transform:uppercase; letter-spacing:.05em; font-family:var(--fm);}
+  .fctrl select{border:none; outline:none; background:transparent; font-family:var(--f); font-size:12.5px; color:var(--ink); cursor:pointer; padding:2px 0;}
   .src-badge{font-family:var(--fm); font-size:10.5px; color:var(--muted); margin-left:auto;}
   .src-badge b{color:var(--ink); font-weight:500;}
   .src-badge.live{color:var(--green);}
-  .airport-chips{display:flex; gap:6px;}
-  .achip{font-size:11px; font-family:var(--fm); padding:3px 9px; border-radius:999px; border:1px solid var(--rule); color:var(--muted-2);}
-  .achip.on{background:var(--accent-soft); color:var(--accent); border-color:var(--accent-soft);}
-
-  /* nl query bar */
-  .nl-wrap{padding:14px 20px 4px; background:var(--canvas);}
-  .nl-bar{display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--rule); border-radius:24px; padding:10px 18px; box-shadow:var(--shadow); max-width:900px;}
-  .nl-bar .ic{font-family:var(--fm); color:var(--accent); font-size:14px;}
-  .nl-bar input{border:none; outline:none; flex:1; font-family:var(--f); font-size:13px; color:var(--ink); background:transparent;}
-  .nl-ans{max-width:900px; margin-top:8px; padding:12px 18px; background:#fff; border:1px solid var(--rule-2); border-left:3px solid var(--accent); border-radius:8px; font-size:12.5px; color:var(--ink); line-height:1.55;}
-  .nl-ans .lbl{font-family:var(--fm); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:4px;}
 
   /* canvas + cards */
   .rpt-canvas{padding:16px 20px 8px;}
@@ -99,11 +103,12 @@
 
   /* bars */
   .hbars{display:flex; flex-direction:column; gap:11px;}
-  .hbar-row{display:grid; grid-template-columns:118px 1fr 52px; align-items:center; gap:10px;}
+  .hbar-row{display:grid; grid-template-columns:120px 1fr 56px; align-items:center; gap:10px;}
   .hbar-row .hl{font-size:12px; color:var(--ink);}
   .hbar-track{height:9px; background:var(--rule-2); border-radius:4px; overflow:hidden;}
   .hbar-fill{height:9px; border-radius:4px;}
   .hbar-val{font-family:var(--fm); font-size:11px; color:var(--muted); text-align:right;}
+  .hbars .empty{font-size:12px; color:var(--muted-2); font-style:italic; padding:6px 0;}
 
   .vbars{display:flex; align-items:flex-end; gap:12px; height:150px; padding-top:8px;}
   .vbars .vwrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:6px;}
@@ -111,10 +116,8 @@
   .vlabels{display:flex; gap:12px; margin-top:6px; border-top:1px solid var(--rule-2); padding-top:6px;}
   .vlabels span{flex:1; text-align:center; font-family:var(--fm); font-size:9.5px; color:var(--muted); text-transform:uppercase;}
 
-  /* line chart */
   .linechart{width:100%; height:120px;}
 
-  /* donut */
   .donut-wrap{display:flex; align-items:center; gap:18px;}
   .donut{width:104px; height:104px; border-radius:50%; flex-shrink:0;}
   .dlegend{display:flex; flex-direction:column; gap:7px;}
@@ -122,7 +125,6 @@
   .dlegend .sw{width:9px; height:9px; border-radius:2px; display:inline-block;}
   .dlegend .dv{font-family:var(--fm); color:var(--muted); margin-left:auto; font-size:11px;}
 
-  /* table */
   table.rtab{width:100%; border-collapse:collapse; font-size:12px;}
   table.rtab th{text-align:left; font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; font-weight:500; padding:8px 10px; border-bottom:1px solid var(--rule);}
   table.rtab td{padding:9px 10px; border-bottom:1px solid var(--rule-2); color:var(--ink);}
@@ -132,7 +134,6 @@
   .chip.ok{background:#E6F4EA; color:var(--green);}
   .chip.info{background:#F1F3F4; color:var(--muted);}
 
-  /* caption */
   .decision{display:flex; align-items:baseline; gap:8px; padding:12px 20px 22px;}
   .decision .dl{font-family:var(--fm); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); white-space:nowrap;}
   .decision .dt{font-size:12.5px; color:var(--muted); font-style:italic;}
@@ -163,8 +164,14 @@
 <body>
 
 <div class="devx-strip">
-  <div class="b"><span class="dot"></span><b>devxlabs</b> &times; Google Cloud &times; AIC Airports — Looker Studio prototype</div>
+  <div class="b"><span class="dot"></span><b>devxlabs</b> &times; Google Cloud &times; AIC Airports</div>
   <span class="pill">Confidential · POC</span>
+</div>
+
+<div class="ask-bar">
+  <div class="ask-bar-top"><span class="al">Ask AIC</span><span class="as">— click a question to see the answer and the dashboard behind it</span></div>
+  <div class="ask-qs" id="ask-qs"></div>
+  <div id="ask-answer-slot"></div>
 </div>
 
 <div class="shell">
@@ -173,7 +180,34 @@
 </div>
 
 <script>
-/* ============================= DATA ============================= */
+/* ============================= AIRPORTS & DATE RANGES ============================= */
+
+const AIRPORT_NAME = { MCIA:'Mactan-Cebu', BPIA:'Bohol-Panglao', LIA:'Laguindingan' };
+const SRC_LABEL = {
+  MCIA: 'AODB · SAP · POS — live feed',
+  BPIA: 'Excel via SFTP — daily batch',
+  LIA: 'Excel via SFTP — daily batch',
+  ALL: 'Consolidated · MCIA + BPIA + LIA',
+  BOTH: 'Excel via SFTP — daily batch (BPIA + LIA)',
+};
+const DATE_RANGES = [
+  { id:'week', label:'This Week' },
+  { id:'month', label:'This Month' },
+  { id:'quarter', label:'This Quarter' },
+];
+const PERIOD_SCALE = { week:0.23, month:1, quarter:3.05 };
+const RATE_NUDGE = { week:1.012, month:1, quarter:0.986 };
+
+function scalePeriod(v, range){ return v * PERIOD_SCALE[range]; }
+function nudgeRate(v, range){ return v * RATE_NUDGE[range]; }
+function nudgeArr(arr, range){ return arr.map(v => v * RATE_NUDGE[range]); }
+function r0(v){ return Math.round(v); }
+function r1(v){ return Math.round(v*10)/10; }
+function money(v){ return '₱' + (v>=1000? Math.round(v).toLocaleString() : v.toFixed ? Math.round(v) : v); }
+function moneyM(v){ return '₱' + r1(v) + 'M'; }
+function moneyK(v){ return '₱' + r0(v) + 'k'; }
+
+/* ============================= MARTS / NAV ============================= */
 
 const MARTS = [
   { id:'ops', label:'Ops Mart', reports:['ops-otp-mcia','ops-otp-other','ops-peaks-mcia','ops-peaks-other','ops-routehealth'] },
@@ -181,201 +215,307 @@ const MARTS = [
   { id:'finance', label:'Finance Mart', reports:['fin-billing-mcia','fin-monthend','fin-receivables'] },
   { id:'ai', label:'AI & Intelligence', phase2:true, reports:['ai-route-forecast','ai-analyst-anomaly'] },
 ];
+const MART_LABEL = { ops:'Ops Mart', revenue:'Revenue Mart', finance:'Finance Mart', ai:'AI &amp; Intelligence · Phase 2' };
+
+/* ============================= REPORT DATA ============================= */
+/* Each report exposes:
+   - airportOptions: list of {v,label} for the dropdown (v = 'MCIA'|'BPIA'|'LIA'|'ALL'|'BOTH')
+   - defaultAirport
+   - data(airport) -> object with everything render() needs for that airport selection (pre-authored per airport)
+   - render(d, range) -> html, where d = data(airport) and range applies period scale / rate nudge
+*/
 
 const REPORTS = {
 
-  'ops-otp-mcia': { mart:'ops', tab:'OTP — MCIA', title:'Flight Ops & On-Time Performance — Mactan-Cebu', src:'live', srcLabel:'AODB · SAP · POS — live feed', airports:['MCIA'],
-    decision:'Hold airlines accountable to shared numbers instead of arguing over logs.',
-    nl:{ q:'Which airline has the worst OTP at MCIA this month?', a:'Airline B is at 79.2% OTP in July, 7 points below the MCIA average — driven mostly by turnaround delays on the 13:00–16:00 bank.' },
-    render(){ return row4([
-        scorecard('Network OTP · MCIA','86.4','%','&darr; 1.1 pts vs last month','down'),
-        scorecard('Avg delay','14.2','min','&uarr; 2.0 min vs last month','down'),
-        scorecard('Flights today','214','','On schedule','flat'),
-        scorecard('Chronic delay routes','3','','Flagged this week','down'),
+  'ops-otp-mcia': { mart:'ops', tab:'OTP — MCIA', title:'Flight Ops & On-Time Performance', decision:'Hold airlines accountable to shared numbers instead of arguing over logs.',
+    airportOptions:[{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'MCIA',
+    data(a){ return {
+      MCIA:{ otp:86.4, otpD:'&darr; 1.1 pts vs last month', otpDir:'down', delay:14.2, delayD:'&uarr; 2.0 min vs last month', delayDir:'down', flights:214, chronic:3,
+        causes:[{v:38,c:'blue'},{v:24,c:'red'},{v:19,c:'yellow'},{v:12,c:'green'},{v:7,c:'purple'}], causeLabels:['Airline','ATC/Wx','Turnaround','Airport ops','Other'],
+        trend:[88,87,85,86,84,83,85,86,84,82,85,86,85,86], trendColor:'blue',
+        routes:[['MCIA–MNL','Airline B','22 min',34],['MCIA–ICN','Airline D','18 min',11],['MCIA–SIN','Airline A','15 min',18]] },
+      BPIA:{ otp:91.0, otpD:'&uarr; 0.6 pts vs last month', otpDir:'up', delay:9.8, delayD:'&darr; 0.4 min vs last month', delayDir:'up', flights:46, chronic:1,
+        causes:[{v:28,c:'blue'},{v:18,c:'red'},{v:14,c:'yellow'},{v:30,c:'green'},{v:10,c:'purple'}], causeLabels:['Airline','ATC/Wx','Turnaround','Airport ops','Other'],
+        trend:[92,91,90,91,89,90,91,92,90,89,91,92,90,91], trendColor:'green',
+        routes:[['BPIA–MCIA','Airline C','12 min',9],['BPIA–MNL','Airline A','10 min',4],['BPIA charter','Airline E','8 min',3]] },
+      LIA:{ otp:88.6, otpD:'&darr; 0.4 pts vs last month', otpDir:'down', delay:8.5, delayD:'flat vs last month', delayDir:'flat', flights:38, chronic:1,
+        causes:[{v:25,c:'blue'},{v:22,c:'red'},{v:12,c:'yellow'},{v:33,c:'green'},{v:8,c:'purple'}], causeLabels:['Airline','ATC/Wx','Turnaround','Airport ops','Other'],
+        trend:[87,88,89,87,86,88,89,90,88,87,89,88,87,89], trendColor:'yellow',
+        routes:[['LIA–MCIA','Airline D','11 min',7],['LIA–MNL','Airline B','9 min',5],['LIA–DVO','Airline F','7 min',3]] },
+    }[a]; },
+    render(d,range){ return row4([
+        scorecard(`OTP · ${this._a}`, r1(nudgeRate(d.otp,range)), '%', d.otpD, d.otpDir),
+        scorecard('Avg delay', r1(nudgeRate(d.delay,range)), 'min', d.delayD, d.delayDir),
+        scorecard('Flights', r0(scalePeriod(d.flights,range)), rangeNoun(range), 'On schedule', 'flat'),
+        scorecard('Chronic delay routes', d.chronic, '', 'Flagged this week', 'down'),
       ]) + row2([
-        cardWrap('Delay causes — share of minutes', vbars([
-          {v:38,c:'blue'},{v:24,c:'red'},{v:19,c:'yellow'},{v:12,c:'green'},{v:7,c:'purple'}
-        ],['Airline','ATC/Wx','Turnaround','Airport ops','Other'])),
-        cardWrap('OTP trend — last 14 days', linechart([88,87,85,86,84,83,85,86,84,82,85,86,85,86],'blue'))
+        cardWrap('Delay causes — share of minutes', vbars(d.causes, d.causeLabels)),
+        cardWrap('OTP trend — last 14 days', linechart(nudgeArr(d.trend,range), d.trendColor))
       ]) + cardWrap('Most delayed routes this week', table(
-        ['Route','Airline','Avg delay','Flights'],
-        [['MCIA–MNL','Airline B','22 min',{v:34,num:true}],['MCIA–ICN','Airline D','18 min',{v:11,num:true}],['MCIA–SIN','Airline A','15 min',{v:18,num:true}]]
+        ['Route','Airline','Avg delay','Flights'], d.routes.map(r=>[r[0],r[1],r[2],{v:r[3],num:true}])
       ));
     }},
 
-  'ops-otp-other': { mart:'ops', tab:'OTP — BPIA + LIA', title:'Flight Ops & On-Time Performance — Bohol & Laguindingan', src:'batch', srcLabel:'Excel via SFTP — daily batch', airports:['BPIA','LIA'],
-    decision:'Same definitions as MCIA, so GMs are compared like-for-like even on file-fed data.',
-    nl:{ q:'Compare OTP between Bohol and Laguindingan last week.', a:'BPIA ran 91.0% OTP last week versus 88.6% at LIA — LIA’s gap traces mostly to Sunday evening domestic arrivals.' },
-    render(){ return row4([
-        scorecard('OTP · BPIA','91.0','%','&uarr; 0.6 pts vs last month','up'),
-        scorecard('OTP · LIA','88.6','%','&darr; 0.4 pts vs last month','down'),
-        scorecard('Flights today · BPIA','46','','On schedule','flat'),
-        scorecard('Flights today · LIA','38','','On schedule','flat'),
-      ]) + cardWrap('OTP trend — last 14 days', linechart2(
-        [92,91,90,91,89,90,91,92,90,89,91,92,90,91],'green',
-        [87,88,89,87,86,88,89,90,88,87,89,88,87,89],'yellow','BPIA','LIA'
-      ));
+  'ops-otp-other': { mart:'ops', tab:'OTP — BPIA + LIA', title:'Flight Ops & On-Time Performance', decision:'Same definitions as MCIA, so GMs are compared like-for-like even on file-fed data.',
+    airportOptions:[{v:'BOTH',label:'BPIA + LIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'},{v:'MCIA',label:'MCIA'}], defaultAirport:'BOTH',
+    data(a){ if(a==='BOTH') return { bpia:REPORTS['ops-otp-mcia'].data('BPIA'), lia:REPORTS['ops-otp-mcia'].data('LIA') };
+      return REPORTS['ops-otp-mcia'].data(a); },
+    render(d,range){
+      if(this._a==='BOTH'){ return row4([
+          scorecard('OTP · BPIA', r1(nudgeRate(d.bpia.otp,range)), '%', d.bpia.otpD, d.bpia.otpDir),
+          scorecard('OTP · LIA', r1(nudgeRate(d.lia.otp,range)), '%', d.lia.otpD, d.lia.otpDir),
+          scorecard('Flights · BPIA', r0(scalePeriod(d.bpia.flights,range)), rangeNoun(range), 'On schedule', 'flat'),
+          scorecard('Flights · LIA', r0(scalePeriod(d.lia.flights,range)), rangeNoun(range), 'On schedule', 'flat'),
+        ]) + cardWrap('OTP trend — last 14 days', linechart2(nudgeArr(d.bpia.trend,range),'green',nudgeArr(d.lia.trend,range),'yellow','BPIA','LIA'));
+      }
+      return REPORTS['ops-otp-mcia'].render.call(this, d, range);
     }},
 
-  'ops-peaks-mcia': { mart:'ops', tab:'Peaks — MCIA', title:'Passenger Peaks & Terminal Capacity — Mactan-Cebu', src:'live', srcLabel:'AODB · POS — live feed', airports:['MCIA'],
-    decision:'Staff rosters to the real arrival curve instead of a flat schedule.',
-    nl:{ q:'When does MCIA Terminal 2 next approach design capacity?', a:'T2 hits 96% of design capacity on the 09:00 and 13:00 waves — Sinulog week (Jan) is forecast to push both past 100%.' },
-    render(){ return row3([
-        scorecard('Peak hour load','96','%','of design capacity','down'),
-        scorecard('Headroom','4','%','before queue build-up','down'),
-        scorecard('Design capacity','2,400','pax/hr','Terminal 2','flat'),
-      ]) + cardWrap('Hourly passenger load vs design capacity', vbars([
-        {v:42},{v:58},{v:81},{v:96,c:'red'},{v:88,c:'yellow'},{v:63},{v:45}
-      ],['05:00','07:00','09:00','11:00','13:00','15:00','17:00']));
+  'ops-peaks-mcia': { mart:'ops', tab:'Peaks — MCIA', title:'Passenger Peaks & Terminal Capacity', decision:'Staff rosters to the real arrival curve instead of a flat schedule.',
+    airportOptions:[{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'MCIA',
+    data(a){ return {
+      MCIA:{ peak:96, headroom:4, cap:'2,400 pax/hr', hourly:[42,58,81,96,88,63,45], hourlyLabels:['05:00','07:00','09:00','11:00','13:00','15:00','17:00'], flagIdx:[3,4] },
+      BPIA:{ peak:89, headroom:11, cap:'1,100 pax/hr', hourly:[30,45,62,78,89,70,50], hourlyLabels:['05:00','07:00','09:00','11:00','13:00','15:00','17:00'], flagIdx:[4] },
+      LIA:{ peak:71, headroom:29, cap:'850 pax/hr', hourly:[22,35,48,60,71,55,40], hourlyLabels:['05:00','07:00','09:00','11:00','13:00','15:00','17:00'], flagIdx:[] },
+    }[a]; },
+    render(d,range){
+      const cols = d.hourly.map((v,i)=>({v: nudgeRate(v,range), c: d.flagIdx.includes(i) ? (v>90?'red':'yellow') : undefined }));
+      return row3([
+        scorecard('Peak hour load', r0(nudgeRate(d.peak,range)), '%', 'of design capacity', d.peak>90?'down':'flat'),
+        scorecard('Headroom', r0(nudgeRate(d.headroom,range)), '%', 'before queue build-up', d.headroom<10?'down':'flat'),
+        scorecard('Design capacity', d.cap, '', 'Terminal average', 'flat'),
+      ]) + cardWrap('Hourly passenger load vs design capacity', vbars(cols, d.hourlyLabels));
     }},
 
-  'ops-peaks-other': { mart:'ops', tab:'Peaks — BPIA + LIA', title:'Passenger Peaks & Terminal Capacity — Bohol & Laguindingan', src:'batch', srcLabel:'Excel via SFTP — daily batch', airports:['BPIA','LIA'],
-    decision:'Turns growth into a measured expansion case instead of a one-off consultant study.',
-    nl:{ q:'How does Bohol’s peak hour compare to design capacity in high season?', a:'BPIA’s December peak already reaches 89% of design capacity — up from 71% a year ago, the fastest-growing load of the three airports.' },
-    render(){ return row2([
-        cardWrap('BPIA — seasonal peak load', vbars([{v:54},{v:61},{v:70},{v:89,c:'red'},{v:66},{v:52}],['Jan','Apr','Jul','Dec','Shoulder','Low'])),
-        cardWrap('LIA — seasonal peak load', vbars([{v:48},{v:53},{v:59},{v:64},{v:57},{v:46}],['Jan','Apr','Jul','Dec','Shoulder','Low'])),
+  'ops-peaks-other': { mart:'ops', tab:'Peaks — BPIA + LIA', title:'Passenger Peaks & Terminal Capacity', decision:'Turns growth into a measured expansion case instead of a one-off consultant study.',
+    airportOptions:[{v:'BOTH',label:'BPIA + LIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'},{v:'MCIA',label:'MCIA'}], defaultAirport:'BOTH',
+    seasonal:{ MCIA:[98,80,85,90,75,60], BPIA:[54,61,70,89,66,52], LIA:[48,53,59,64,57,46] }, seasonLabels:['Jan','Apr','Jul','Dec','Shoulder','Low'],
+    data(a){ if(a==='BOTH') return { bpia:this.seasonal.BPIA, lia:this.seasonal.LIA };
+      return { single: this.seasonal[a] }; },
+    render(d,range){
+      if(this._a==='BOTH'){ return row2([
+          cardWrap('BPIA — seasonal peak load', vbars(nudgeArr(d.bpia,range).map(v=>({v})), this._self.seasonLabels)),
+          cardWrap('LIA — seasonal peak load', vbars(nudgeArr(d.lia,range).map(v=>({v})), this._self.seasonLabels)),
+        ]);
+      }
+      return cardWrap(`${AIRPORT_NAME[this._a]} — seasonal peak load`, vbars(nudgeArr(d.single,range).map(v=>({v})), this._self.seasonLabels));
+    }},
+
+  'ops-routehealth': { mart:'ops', tab:'Route Health — Network', title:'Load Factors & Route Health', decision:'Flags at-risk routes quarters before a pull-out, while there’s still time to act.',
+    airportOptions:[{v:'ALL',label:'All Airports'},{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'ALL',
+    routes:[
+      {r:'MNL – MCIA', v:91, c:'green', airports:['MCIA'], trend:'88% &rarr; 91%', status:'Growth case', chip:'ok'},
+      {r:'MCIA – BPIA', v:74, c:'blue', airports:['MCIA','BPIA'], trend:'72% &rarr; 74%', status:'Healthy', chip:'info'},
+      {r:'MCIA – LIA', v:52, c:'red', airports:['MCIA','LIA'], trend:'58% &rarr; 52%', status:'At risk', chip:'warn'},
+      {r:'ICN – MCIA', v:38, c:'red', airports:['MCIA'], trend:'44% &rarr; 38%', status:'At risk', chip:'warn'},
+      {r:'BPIA – LIA', v:45, c:'red', airports:['BPIA','LIA'], trend:'50% &rarr; 45%', status:'At risk', chip:'warn'},
+    ],
+    data(a){ return a==='ALL' ? this.routes : this.routes.filter(r=>r.airports.includes(a)); },
+    render(d,range){
+      if(!d.length){ return cardWrap('Load factor by route', `<div class="hbars"><div class="empty">No routes for this airport in the current filter.</div></div>`); }
+      return cardWrap('Load factor by route', hbars(d.map(r=>({l:r.r, v:r.v, c:r.c})))) +
+        cardWrap('Route watchlist', table(['Route','Trend','Status'], d.map(r=>[r.r, r.trend, {v:r.status, chip:r.chip}])));
+    }},
+
+  'rev-spend-mcia': { mart:'revenue', tab:'Spend/Pax — MCIA', title:'Spend per Passenger & Shop Performance', decision:'Turns MCIA into the internal benchmark for what BPIA and LIA could earn.',
+    airportOptions:[{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'MCIA',
+    data(a){ return {
+      MCIA:{ spend:312, spendD:'&uarr; 6.0% vs last year', df:47, sqm:18400, cats:[{l:'Duty free',v:148,c:'blue'},{l:'Food & bev',v:96,c:'green'},{l:'Retail',v:64,c:'yellow'},{l:'Services',v:24,c:'purple'}] },
+      BPIA:{ spend:214, spendD:'vs ₱312 MCIA benchmark', df:38, sqm:9600, cats:[{l:'Duty free',v:88,c:'blue'},{l:'Food & bev',v:66,c:'green'},{l:'Retail',v:42,c:'yellow'},{l:'Services',v:18,c:'purple'}] },
+      LIA:{ spend:171, spendD:'vs ₱312 MCIA benchmark', df:33, sqm:7200, cats:[{l:'Duty free',v:62,c:'blue'},{l:'Food & bev',v:54,c:'green'},{l:'Retail',v:38,c:'yellow'},{l:'Services',v:17,c:'purple'}] },
+    }[a]; },
+    render(d,range){ return row3([
+        scorecard('Spend / pax', '₱'+r0(nudgeRate(d.spend,range)), '', d.spendD, this._a==='MCIA'?'up':'flat'),
+        scorecard('Duty free share', r0(nudgeRate(d.df,range)), '%', 'of total spend', 'up'),
+        scorecard('Earnings / m&sup2;', '₱'+r0(nudgeRate(d.sqm,range)).toLocaleString(), '/mo', 'Terminal average', 'flat'),
+      ]) + cardWrap('Spend per passenger by category', hbars(d.cats));
+    }},
+
+  'rev-zone-mcia': { mart:'revenue', tab:'Zone Perf — MCIA', title:'Shop & Zone Performance', decision:'Shows exactly which square metres of terminal earn their rent — and which don’t.',
+    airportOptions:[{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'MCIA',
+    data(a){ return {
+      MCIA:{ donut:[{l:'Duty free',v:47,c:'blue'},{l:'Food & bev',v:29,c:'green'},{l:'Retail',v:16,c:'yellow'},{l:'Services',v:8,c:'purple'}],
+        zones:[['T2 Departures DF',26100,'Top performer','ok'],['T1 Departures F&B',19800,'On target','info'],['T1 Arrivals Retail',6200,'Underperforming','warn']] },
+      BPIA:{ donut:[{l:'Duty free',v:41,c:'blue'},{l:'Food & bev',v:31,c:'green'},{l:'Retail',v:19,c:'yellow'},{l:'Services',v:9,c:'purple'}],
+        zones:[['Departures DF',14200,'Top performer','ok'],['Departures F&B',9800,'On target','info'],['Arrivals Retail',3100,'Underperforming','warn']] },
+      LIA:{ donut:[{l:'Duty free',v:36,c:'blue'},{l:'Food & bev',v:34,c:'green'},{l:'Retail',v:21,c:'yellow'},{l:'Services',v:9,c:'purple'}],
+        zones:[['Departures DF',9700,'Top performer','ok'],['Departures F&B',7400,'On target','info'],['Arrivals Retail',2400,'Underperforming','warn']] },
+    }[a]; },
+    render(d,range){ return row2([
+        cardWrap('Income share by category', donut(d.donut)),
+        cardWrap('Earnings per m&sup2; by zone', table(['Zone','&#8369;/m&sup2; / mo','Status'], d.zones.map(z=>[z[0],{v:r0(scalePeriod(z[1],range)).toLocaleString(),num:true},{v:z[2],chip:z[3]}])))
       ]);
     }},
 
-  'ops-routehealth': { mart:'ops', tab:'Route Health — Network', title:'Load Factors & Route Health — All Airports', src:'network', srcLabel:'Consolidated · MCIA + BPIA + LIA', airports:['MCIA','BPIA','LIA'],
-    decision:'Flags at-risk routes quarters before a pull-out, while there’s still time to act.',
-    nl:{ q:'Which routes have load factor below 60% for two straight quarters?', a:'MCIA–LIA has run below 60% for two consecutive quarters (58%, 52%) — the clearest at-risk route on the watchlist.' },
-    render(){ return cardWrap('Load factor by route', hbars([
-        {l:'MNL – MCIA', v:91, c:'green'},{l:'MCIA – BPIA', v:74, c:'blue'},{l:'MCIA – LIA', v:52, c:'red'},{l:'ICN – MCIA', v:38, c:'red'}
-      ])) + cardWrap('Route watchlist', table(
-        ['Route','Trend','Status'],
-        [['MCIA–LIA','58% &rarr; 52%',{v:'At risk',chip:'warn'}],['ICN–MCIA','44% &rarr; 38%',{v:'At risk',chip:'warn'}],['MNL–MCIA','88% &rarr; 91%',{v:'Growth case',chip:'ok'}]]
+  'rev-overview-other': { mart:'revenue', tab:'Overview — BPIA + LIA', title:'Commercial Overview', decision:'Every spending decision for the two growth airports argued from AIC’s own benchmark.',
+    airportOptions:[{v:'BOTH',label:'BPIA + LIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'},{v:'MCIA',label:'MCIA'}], defaultAirport:'BOTH',
+    data(a){ if(a==='BOTH') return {}; return REPORTS['rev-spend-mcia'].data(a); },
+    render(d,range){
+      if(this._a==='BOTH'){
+        const mcia = REPORTS['rev-spend-mcia'].data('MCIA'), bpia = REPORTS['rev-spend-mcia'].data('BPIA'), lia = REPORTS['rev-spend-mcia'].data('LIA');
+        return row3([
+          scorecard('Spend / pax · BPIA', '₱'+r0(nudgeRate(bpia.spend,range)), '', 'vs ₱312 MCIA benchmark', 'down'),
+          scorecard('Spend / pax · LIA', '₱'+r0(nudgeRate(lia.spend,range)), '', 'vs ₱312 MCIA benchmark', 'down'),
+          scorecard('Benchmark index', r0(nudgeRate(69,range)), '/100', 'BPIA vs MCIA', 'flat'),
+        ]) + cardWrap('Spend per passenger vs MCIA benchmark', hbars([
+          {l:'MCIA (benchmark)', v:mcia.spend, c:'blue'},{l:'BPIA', v:bpia.spend, c:'green'},{l:'LIA', v:lia.spend, c:'yellow'}
+        ]));
+      }
+      return REPORTS['rev-spend-mcia'].render.call(this, d, range);
+    }},
+
+  'rev-tenants': { mart:'revenue', tab:'Tenants — Network', title:'Tenant Performance & Revenue Protection', decision:'Catches under-reported sales by pattern, before the next lease renewal, not after.',
+    airportOptions:[{v:'ALL',label:'All Airports'},{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'ALL',
+    rows:[
+      {t:'#114 Duty free', airport:'MCIA', variance:'&minus;18% vs footfall', status:'Flagged', chip:'warn'},
+      {t:'#087 F&B', airport:'MCIA', variance:'Below guarantee 3mo', status:'Flagged', chip:'warn'},
+      {t:'#142 Retail', airport:'BPIA', variance:'Below guarantee 3mo', status:'Flagged', chip:'warn'},
+      {t:'#056 Retail', airport:'MCIA', variance:'Explained — closure', status:'Cleared', chip:'ok'},
+      {t:'#201 F&B', airport:'LIA', variance:'Trending up +12%', status:'Cleared', chip:'ok'},
+    ],
+    data(a){ return a==='ALL' ? this.rows : this.rows.filter(r=>r.airport===a); },
+    render(d,range){
+      const flagged = d.filter(r=>r.status==='Flagged').length;
+      const underG = d.filter(r=>r.variance.includes('guarantee')).length;
+      const recovered = {ALL:610,MCIA:410,BPIA:120,LIA:80}[this._a];
+      if(!d.length){ return row3([scorecard('Tenants flagged','0'),scorecard('Recovered revenue','₱0','MTD'),scorecard('Under guarantee','0')]) + `<div class="card"><div class="hbars"><div class="empty">No tenant activity for this airport in the current filter.</div></div></div>`; }
+      return row3([
+        scorecard('Tenants flagged', r0(scalePeriod(flagged,range)), '', 'This month', flagged?'down':'flat'),
+        scorecard('Recovered revenue', '₱'+r0(scalePeriod(recovered,range))+'k', 'MTD', 'From leakage checks', 'up'),
+        scorecard('Under guarantee', underG, '', '3rd month running', underG?'down':'flat'),
+      ]) + cardWrap('Flagged &amp; cleared tenants', table(
+        ['Tenant','Airport','Variance','Status'], d.map(r=>[r.t, r.airport, r.variance, {v:r.status, chip:r.chip}])
       ));
     }},
 
-  'rev-spend-mcia': { mart:'revenue', tab:'Spend/Pax — MCIA', title:'Spend per Passenger & Shop Performance — Mactan-Cebu', src:'live', srcLabel:'POS × AODB — live feed', airports:['MCIA'],
-    decision:'Turns MCIA into the internal benchmark for what BPIA and LIA could earn.',
-    nl:{ q:'What is MCIA’s spend per passenger trend this quarter?', a:'MCIA spend per passenger is ₱312, up 6.0% year-on-year, led by duty free (+11%) while food & beverage is flat.' },
-    render(){ return row3([
-        scorecard('Spend / pax','₱312','','&uarr; 6.0% vs last year','up'),
-        scorecard('Duty free share','47','%','of total spend','up'),
-        scorecard('Earnings / m&sup2;','₱18,400','/mo','Terminal average','flat'),
-      ]) + cardWrap('Spend per passenger by category', hbars([
-        {l:'Duty free', v:148, c:'blue'},{l:'Food & bev', v:96, c:'green'},{l:'Retail', v:64, c:'yellow'},{l:'Services', v:24, c:'purple'}
-      ]));
+  'rev-flightlinked': { mart:'revenue', tab:'Flight-Linked — MCIA', title:'Flight-Linked Retail', decision:'Matches opening hours to when buyers are actually in the terminal.',
+    airportOptions:[{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'MCIA',
+    data(a){ return {
+      MCIA:{ waves:[{v:22,c:'red'},{v:68,c:'blue'},{v:81,c:'blue'},{v:34,c:'yellow'},{v:12,c:'red'}], labels:['05:00 int’l','09:00 dom','13:00 dom','17:00 int’l','21:00 dom'],
+        gaps:[['05:00 int’l','22%','Opens late','warn'],['21:00 dom','9%','Opens late','warn'],['09:00 dom','31%','Covered','ok']] },
+      BPIA:{ waves:[{v:18,c:'yellow'},{v:55,c:'blue'},{v:70,c:'blue'},{v:40,c:'blue'},{v:15,c:'yellow'}], labels:['06:00 dom','10:00 dom','13:00 dom','16:00 dom','19:00 dom'],
+        gaps:[['06:00 dom','18%','Opens late','warn'],['10:00 dom','28%','Covered','ok'],['16:00 dom','25%','Covered','ok']] },
+      LIA:{ waves:[{v:15,c:'yellow'},{v:48,c:'blue'},{v:60,c:'blue'},{v:35,c:'blue'},{v:10,c:'yellow'}], labels:['06:30 dom','11:00 dom','14:00 dom','17:00 dom','20:00 dom'],
+        gaps:[['06:30 dom','15%','Opens late','warn'],['11:00 dom','26%','Covered','ok'],['17:00 dom','22%','Covered','ok']] },
+    }[a]; },
+    render(d,range){ return cardWrap('Retail sales by departure wave', vbars(d.waves.map(w=>({v:nudgeRate(w.v,range),c:w.c})), d.labels)) +
+      cardWrap('Coverage gaps', table(['Wave','Buyer share','Outlet status'], d.gaps.map(g=>[g[0],g[1],{v:g[2],chip:g[3]}])));
     }},
 
-  'rev-zone-mcia': { mart:'revenue', tab:'Zone Perf — MCIA', title:'Shop & Zone Performance — Mactan-Cebu', src:'live', srcLabel:'POS — live feed', airports:['MCIA'],
-    decision:'Shows exactly which square metres of terminal earn their rent — and which don’t.',
-    nl:{ q:'Which retail zone earns the least per square metre at MCIA?', a:'T1 Arrivals Retail earns ₱6,200/m² monthly, the lowest of six zones — less than half the terminal average of ₱18,400/m².' },
-    render(){ return row2([
-        cardWrap('Income share by category', donut([
-          {l:'Duty free',v:47,c:'blue'},{l:'Food & bev',v:29,c:'green'},{l:'Retail',v:16,c:'yellow'},{l:'Services',v:8,c:'purple'}
-        ])),
-        cardWrap('Earnings per m&sup2; by zone', table(
-          ['Zone','&#8369;/m&sup2; / mo','Status'],
-          [['T2 Departures DF',{v:'26,100',num:true},{v:'Top performer',chip:'ok'}],['T1 Departures F&B',{v:19800,num:true},{v:'On target',chip:'info'}],['T1 Arrivals Retail',{v:6200,num:true},{v:'Underperforming',chip:'warn'}]]
-        ))
+  'fin-billing-mcia': { mart:'finance', tab:'Billing — MCIA', title:'Billing Assurance', decision:'Recovers real cash within days instead of finding it at year-end audit.',
+    airportOptions:[{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'MCIA',
+    data(a){ return {
+      MCIA:{ recovered:1020000, exceptions:6, resolve:2.1, list:[['5J-204','Unbilled — wrong weight class',84200],['PR-812','Under-billed — parking short 6h',12050],['5J-118','Tariff mismatch — corrected',0]] },
+      BPIA:{ recovered:210000, exceptions:2, resolve:1.6, list:[['Z2-330','Under-billed — parking short 3h',6400],['5J-701','Tariff mismatch — corrected',0]] },
+      LIA:{ recovered:140000, exceptions:1, resolve:1.4, list:[['PR-455','Unbilled — missed passenger charge',5100]] },
+    }[a]; },
+    render(d,range){ return row3([
+        scorecard('Recovered', moneyM(scalePeriod(d.recovered,range)/1e6), '', 'From billing exceptions', 'up'),
+        scorecard('Open exceptions', r0(scalePeriod(d.exceptions,range)), '', 'Awaiting review', 'down'),
+        scorecard('Avg time to resolve', r1(nudgeRate(d.resolve,range)), 'days', 'vs 45 days at year-end audit', 'up'),
+      ]) + cardWrap('Exception list', table(['Flight','Issue','Amount'], d.list.map(x=>[x[0],x[1],{v:'&#8369;'+x[2].toLocaleString(),num:true}])));
+    }},
+
+  'fin-monthend': { mart:'finance', tab:'Month-End — Network', title:'Network Finance & Month-End Close', decision:'Shortens close from spreadsheet-merging to a monitored, mostly automated process.',
+    airportOptions:[{v:'ALL',label:'All Airports'},{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'ALL',
+    rows:{ MCIA:[338,'Closed','ok',100,0], BPIA:[96,'3 items open','warn',85,3], LIA:[48,'2 items open','warn',88,2] },
+    data(a){ return a; },
+    render(d,range){
+      if(d==='ALL'){
+        const rows = ['MCIA','BPIA','LIA'].map(k=>this.rows[k]);
+        const total = rows.reduce((s,r)=>s+r[0],0);
+        return row3([
+          scorecard('Close status', 92, '%', 'Network-wide', 'up'),
+          scorecard('Consolidated revenue', moneyM(scalePeriod(total,range)), 'MTD', 'All three airports', 'up'),
+          scorecard('Open line items', 3, '', 'BPIA + LIA', 'down'),
+        ]) + cardWrap('P&amp;L snapshot by airport', table(['Airport','Revenue','Close status'], ['MCIA','BPIA','LIA'].map(k=>{
+          const r=this.rows[k]; return [k, {v:moneyM(scalePeriod(r[0],range)),num:true}, {v:r[1],chip:r[2]}];
+        })));
+      }
+      const r = this.rows[d];
+      return row3([
+        scorecard('Close status', r[3], '%', d+' only', r[3]===100?'up':'down'),
+        scorecard('Revenue', moneyM(scalePeriod(r[0],range)), 'MTD', d, 'up'),
+        scorecard('Open line items', r[4], '', d, r[4]?'down':'flat'),
+      ]) + cardWrap('P&amp;L snapshot', table(['Airport','Revenue','Close status'], [[d, {v:moneyM(scalePeriod(r[0],range)),num:true}, {v:r[1],chip:r[2]}]]));
+    }},
+
+  'fin-receivables': { mart:'finance', tab:'Receivables — Network', title:'Airline Receivables', decision:'Shows total exposure per airline before a default, not after.',
+    airportOptions:[{v:'ALL',label:'All Airports'},{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'ALL',
+    byAirline:{ 'Airline A':{MCIA:6.1,BPIA:2.0,LIA:1.3}, 'Airline B':{MCIA:3.2,BPIA:1.1,LIA:0.8}, 'Airline C':{MCIA:1.4,BPIA:0.6,LIA:0.3} },
+    data(a){ return a; },
+    render(d,range){
+      const names = Object.keys(this.byAirline);
+      const colFor = {'Airline A':'red','Airline B':'yellow','Airline C':'blue'};
+      const vals = names.map(n => d==='ALL' ? (this.byAirline[n].MCIA+this.byAirline[n].BPIA+this.byAirline[n].LIA) : this.byAirline[n][d]);
+      const total = vals.reduce((s,v)=>s+v,0);
+      return row3([
+        scorecard('Total exposure', moneyM(total), '', 'All airlines' + (d==='ALL'?', network-wide':' · '+d), 'flat'),
+        scorecard('Over 60 days', 1, 'airline', 'Airline A', 'down'),
+        scorecard('Airlines tracked', 9, '', d==='ALL'?'Across all three airports':d, 'flat'),
+      ]) + cardWrap('Exposure by airline', hbars(names.map((n,i)=>({l:n, v:r1(vals[i]), c:colFor[n]}))));
+    }},
+
+  'ai-route-forecast': { mart:'ai', tab:'Route & Forecast', title:'Route Development, Lost Passengers & Forecasting', decision:'Turns a hunch about lost traffic into an airline business case, backed by a forecast.',
+    airportOptions:[{v:'ALL',label:'All Airports'},{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'ALL',
+    data(a){ return {
+      ALL:{ lost:[{l:'via Manila',v:14000,c:'red'},{l:'via Cebu',v:6200,c:'yellow'},{l:'via other hub',v:2100,c:'blue'}], forecast:[210,215,208,220,225,218,230,235,228,240,245,238,250,255] },
+      MCIA:{ lost:[{l:'via Manila',v:14000,c:'red'},{l:'via Cebu',v:6200,c:'yellow'},{l:'via other hub',v:2100,c:'blue'}], forecast:[210,215,208,220,225,218,230,235,228,240,245,238,250,255] },
+      BPIA:{ lost:[{l:'via Manila',v:5200,c:'red'},{l:'via Cebu',v:3100,c:'yellow'},{l:'via other hub',v:900,c:'blue'}], forecast:[69,71,69,73,74,72,76,78,75,79,81,79,83,84] },
+      LIA:{ lost:[{l:'via Manila',v:3400,c:'red'},{l:'via Cebu',v:2600,c:'yellow'},{l:'via other hub',v:700,c:'blue'}], forecast:[42,43,42,44,45,44,46,47,46,48,49,48,50,51] },
+    }[a]; },
+    render(d,range){ return row2([
+        cardWrap('Passengers lost to indirect routing', hbars(d.lost.map(l=>({l:l.l, v:r0(scalePeriod(l.v,range)), c:l.c})))),
+        cardWrap('30-day network passenger forecast', linechart(nudgeArr(d.forecast,range),'purple'))
       ]);
     }},
 
-  'rev-overview-other': { mart:'revenue', tab:'Overview — BPIA + LIA', title:'Commercial Overview — Bohol & Laguindingan', src:'batch', srcLabel:'Excel via SFTP — daily batch', airports:['BPIA','LIA'],
-    decision:'Every spending decision for the two growth airports argued from AIC’s own benchmark.',
-    nl:{ q:'How does Bohol’s F&B spend per passenger compare to the MCIA benchmark?', a:'BPIA food & beverage spend is ₱54/pax versus MCIA’s ₱96 — a 44% gap flagged as a new-concept opportunity in the commercial plan.' },
-    render(){ return row3([
-        scorecard('Spend / pax · BPIA','₱214','','vs ₱312 MCIA benchmark','down'),
-        scorecard('Spend / pax · LIA','₱171','','vs ₱312 MCIA benchmark','down'),
-        scorecard('Benchmark index','69','/100','BPIA vs MCIA','flat'),
-      ]) + cardWrap('Spend per passenger vs MCIA benchmark', hbars([
-        {l:'MCIA (benchmark)', v:312, c:'blue'},{l:'BPIA', v:214, c:'green'},{l:'LIA', v:171, c:'yellow'}
-      ]));
-    }},
-
-  'rev-tenants': { mart:'revenue', tab:'Tenants — Network', title:'Tenant Performance & Revenue Protection — All Airports', src:'network', srcLabel:'Consolidated · MCIA + BPIA + LIA', airports:['MCIA','BPIA','LIA'],
-    decision:'Catches under-reported sales by pattern, before the next lease renewal, not after.',
-    nl:{ q:'Which tenants are trending below their minimum guarantee this quarter?', a:'Two tenants are below guarantee for a third straight month — Tenant #087 (F&B, MCIA T1) and Tenant #142 (Retail, BPIA) — both flagged for review.' },
-    render(){ return row3([
-        scorecard('Tenants flagged','4','','This month','down'),
-        scorecard('Recovered revenue','₱610k','MTD','From leakage checks','up'),
-        scorecard('Under guarantee','2','','3rd month running','down'),
-      ]) + cardWrap('Flagged tenants', table(
-        ['Tenant','Airport','Variance','Status'],
-        [['#114 Duty free','MCIA','&minus;18% vs footfall',{v:'Flagged',chip:'warn'}],['#087 F&B','MCIA','Below guarantee 3mo',{v:'Flagged',chip:'warn'}],['#142 Retail','BPIA','Below guarantee 3mo',{v:'Flagged',chip:'warn'}],['#056 Retail','MCIA','Explained — closure',{v:'Cleared',chip:'ok'}]]
-      ));
-    }},
-
-  'rev-flightlinked': { mart:'revenue', tab:'Flight-Linked — MCIA', title:'Flight-Linked Retail — Mactan-Cebu', src:'live', srcLabel:'POS × AODB — live feed', airports:['MCIA'],
-    decision:'Matches opening hours to when buyers are actually in the terminal.',
-    nl:{ q:'Which early departure wave is missing retail coverage at MCIA?', a:'The 05:00 international wave brings 22% of duty-free buyers but outlets open at 05:30 — a 30-minute missed window flagged for review.' },
-    render(){ return cardWrap('Retail sales by departure wave', vbars([
-        {v:22,c:'red'},{v:68,c:'blue'},{v:81,c:'blue'},{v:34,c:'yellow'},{v:12,c:'red'}
-      ],['05:00 int’l','09:00 dom','13:00 dom','17:00 int’l','21:00 dom'])) + cardWrap('Coverage gaps', table(
-        ['Wave','Buyer share','Outlet status'],
-        [['05:00 int’l','22%',{v:'Opens late',chip:'warn'}],['21:00 dom','9%',{v:'Opens late',chip:'warn'}],['09:00 dom','31%',{v:'Covered',chip:'ok'}]]
-      ));
-    }},
-
-  'fin-billing-mcia': { mart:'finance', tab:'Billing — MCIA', title:'Billing Assurance — Mactan-Cebu', src:'live', srcLabel:'AODB × SAP — live feed', airports:['MCIA'],
-    decision:'Recovers real cash within days instead of finding it at year-end audit.',
-    nl:{ q:'How much unbilled revenue did we recover this month at MCIA?', a:'₱1.02M recovered month-to-date from 14 flights — mostly landing charges missed on wrong aircraft weight class.' },
-    render(){ return row3([
-        scorecard('Recovered MTD','₱1.02M','','From billing exceptions','up'),
-        scorecard('Open exceptions','6','','Awaiting review','down'),
-        scorecard('Avg time to resolve','2.1','days','vs 45 days at year-end audit','up'),
-      ]) + cardWrap('Today’s exception list', table(
-        ['Flight','Issue','Amount'],
-        [['5J-204','Unbilled — wrong weight class',{v:'&#8369;84,200',num:true}],['PR-812','Under-billed — parking short 6h',{v:'&#8369;12,050',num:true}],['5J-118','Tariff mismatch — corrected',{v:'&#8369;0',num:true}]]
-      ));
-    }},
-
-  'fin-monthend': { mart:'finance', tab:'Month-End — Network', title:'Network Finance & Month-End Close — All Airports', src:'network', srcLabel:'Consolidated · MCIA + BPIA + LIA', airports:['MCIA','BPIA','LIA'],
-    decision:'Shortens close from spreadsheet-merging to a monitored, mostly automated process.',
-    nl:{ q:'What is the network’s consolidated close status today?', a:'92% of month-end line items are reconciled network-wide — MCIA is fully closed, BPIA and LIA have 3 open items pending file refresh.' },
-    render(){ return row3([
-        scorecard('Close status','92','%','Network-wide','up'),
-        scorecard('Consolidated revenue','₱482M','MTD','All three airports','up'),
-        scorecard('Open line items','3','','BPIA + LIA','down'),
-      ]) + cardWrap('P&amp;L snapshot by airport', table(
-        ['Airport','Revenue MTD','Close status'],
-        [['MCIA',{v:'&#8369;338M',num:true}],['BPIA',{v:'&#8369;96M',num:true}],['LIA',{v:'&#8369;48M',num:true}]].map((r,i)=>[r[0],r[1],{v:['Closed','3 items open','2 items open'][i], chip:['ok','warn','warn'][i]}])
-      ));
-    }},
-
-  'fin-receivables': { mart:'finance', tab:'Receivables — Network', title:'Airline Receivables — All Airports', src:'network', srcLabel:'Consolidated · MCIA + BPIA + LIA', airports:['MCIA','BPIA','LIA'],
-    decision:'Shows total exposure per airline before a default, not after.',
-    nl:{ q:'Which airline has the highest total receivable exposure across all three airports?', a:'Airline A owes ₱9.4M network-wide — ₱6.1M at MCIA, ₱2.0M at BPIA, ₱1.3M at LIA — the largest single exposure on the books.' },
-    render(){ return row3([
-        scorecard('Total exposure','₱16.8M','','All airlines, network-wide','flat'),
-        scorecard('Over 60 days','1','airline','Airline A','down'),
-        scorecard('Airlines tracked','9','','Across all three airports','flat'),
-      ]) + cardWrap('Exposure by airline', hbars([
-        {l:'Airline A', v:9.4, c:'red'},{l:'Airline B', v:5.1, c:'yellow'},{l:'Airline C', v:2.3, c:'blue'}
-      ]));
-    }},
-
-  'ai-route-forecast': { mart:'ai', tab:'Route & Forecast', title:'Route Development, Lost Passengers & Forecasting', src:'future', srcLabel:'Intelligence mart + market data — Phase 2', airports:['MCIA','BPIA','LIA'],
-    decision:'Turns a hunch about lost traffic into an airline business case, backed by a forecast.',
-    nl:{ q:'Which underserved route has the strongest forecasted demand next quarter?', a:'Cebu–Northern Mindanao shows the strongest unmet demand: 14,000 passengers/quarter currently routed via Manila with no direct option.' },
-    render(){ return row2([
-        cardWrap('Passengers lost to indirect routing', hbars([
-          {l:'via Manila', v:14000, c:'red'},{l:'via Cebu', v:6200, c:'yellow'},{l:'via other hub', v:2100, c:'blue'}
-        ])),
-        cardWrap('30-day network passenger forecast', linechart([210,215,208,220,225,218,230,235,228,240,245,238,250,255],'purple'))
-      ]);
-    }},
-
-  'ai-analyst-anomaly': { mart:'ai', tab:'AI Analyst & Alerts', title:'AI Analyst, Passenger Sentiment & Anomaly Alerts', src:'future', srcLabel:'Gemini + BigQuery ML — Phase 2', airports:['MCIA','BPIA','LIA'],
-    decision:'Reaches the whole management team on the data, with zero dashboard training.',
-    nl:{ q:'Summarise what changed at AIC yesterday and why.', a:'Network OTP dipped 1.1 pts on Airline B turnaround delays at MCIA; BPIA duty-free sales rose 9% on a cruise call; one tenant billing anomaly flagged at LIA, already routed to Finance.' },
-    render(){ return row2([
-        cardWrap('Sentiment themes — last 30 days', donut([
-          {l:'Queues',v:38,c:'red'},{l:'Cleanliness',v:24,c:'blue'},{l:'Signage',v:20,c:'yellow'},{l:'Food',v:18,c:'green'}
-        ])),
-        cardWrap('Anomaly alerts', table(
-          ['Alert','Detail','Status'],
-          [['Tenant drift','Sales down 18%, footfall flat',{v:'Investigating',chip:'warn'}],['Billing anomaly','Flight billed at wrong weight class',{v:'Routed to Finance',chip:'warn'}],['Resolved','Spend dip explained by terminal closure',{v:'Cleared',chip:'ok'}]]
-        ))
+  'ai-analyst-anomaly': { mart:'ai', tab:'AI Analyst & Alerts', title:'AI Analyst, Passenger Sentiment & Anomaly Alerts', decision:'Reaches the whole management team on the data, with zero dashboard training.',
+    airportOptions:[{v:'ALL',label:'All Airports'},{v:'MCIA',label:'MCIA'},{v:'BPIA',label:'BPIA'},{v:'LIA',label:'LIA'}], defaultAirport:'ALL',
+    alerts:[
+      {a:'Tenant drift', detail:'Sales down 18%, footfall flat', airport:'MCIA', status:'Investigating', chip:'warn'},
+      {a:'Billing anomaly', detail:'Flight billed at wrong weight class', airport:'MCIA', status:'Routed to Finance', chip:'warn'},
+      {a:'Resolved', detail:'Spend dip explained by terminal closure', airport:'BPIA', status:'Cleared', chip:'ok'},
+    ],
+    sentiment:{ ALL:[{l:'Queues',v:38,c:'red'},{l:'Cleanliness',v:24,c:'blue'},{l:'Signage',v:20,c:'yellow'},{l:'Food',v:18,c:'green'}],
+      MCIA:[{l:'Queues',v:44,c:'red'},{l:'Cleanliness',v:22,c:'blue'},{l:'Signage',v:19,c:'yellow'},{l:'Food',v:15,c:'green'}],
+      BPIA:[{l:'Queues',v:26,c:'red'},{l:'Cleanliness',v:30,c:'blue'},{l:'Signage',v:24,c:'yellow'},{l:'Food',v:20,c:'green'}],
+      LIA:[{l:'Queues',v:30,c:'red'},{l:'Cleanliness',v:28,c:'blue'},{l:'Signage',v:22,c:'yellow'},{l:'Food',v:20,c:'green'}] },
+    data(a){ return a; },
+    render(d,range){
+      const rows = d==='ALL' ? this.alerts : this.alerts.filter(a=>a.airport===d);
+      const tableHtml = rows.length ? table(['Alert','Detail','Status'], rows.map(r=>[r.a, r.detail+' — '+r.airport, {v:r.status,chip:r.chip}]))
+        : `<div class="hbars"><div class="empty">No active alerts for this airport — all clear.</div></div>`;
+      return row2([
+        cardWrap('Sentiment themes — last 30 days', donut(this.sentiment[d])),
+        cardWrap('Anomaly alerts', tableHtml)
       ]);
     }},
 };
 
-const MART_LABEL = { ops:'Ops Mart', revenue:'Revenue Mart', finance:'Finance Mart', ai:'AI &amp; Intelligence · Phase 2' };
+function rangeNoun(range){ return { week:'this week', month:'today', quarter:'this quarter' }[range]; }
+
+/* ============================= ASK AIC QUESTIONS ============================= */
+
+const ASK_QUESTIONS = [
+  { tag:'OPS', q:'Which airline has the worst OTP at MCIA this month?', mart:'ops', report:'ops-otp-mcia', airport:'MCIA', range:'month',
+    a:'Airline B is at 79.2% OTP in July, 7 points below the MCIA average — driven mostly by turnaround delays on the 13:00–16:00 bank.' },
+  { tag:'OPS', q:'Which routes are at risk of being cut due to low load factor?', mart:'ops', report:'ops-routehealth', airport:'ALL', range:'month',
+    a:'MCIA–LIA and BPIA–LIA are both trending down for two straight quarters — the clearest at-risk routes on the network watchlist.' },
+  { tag:'REV', q:'Which tenants are trending below their minimum guarantee this quarter?', mart:'revenue', report:'rev-tenants', airport:'ALL', range:'quarter',
+    a:'Two tenants are below guarantee for a third straight month — #087 (F&B, MCIA) and #142 (Retail, BPIA) — both flagged for review.' },
+  { tag:'REV', q:'Which retail zone earns the least per square metre at MCIA?', mart:'revenue', report:'rev-zone-mcia', airport:'MCIA', range:'month',
+    a:'T1 Arrivals Retail earns ₱6,200/m² monthly, the lowest of six zones — less than half the terminal average of ₱18,400/m².' },
+  { tag:'FIN', q:'How much unbilled revenue did we recover this month at MCIA?', mart:'finance', report:'fin-billing-mcia', airport:'MCIA', range:'month',
+    a:'₱1.02M recovered month-to-date from 14 flights — mostly landing charges missed on wrong aircraft weight class.' },
+  { tag:'FIN', q:'Which airline has the highest total receivable exposure across all three airports?', mart:'finance', report:'fin-receivables', airport:'ALL', range:'month',
+    a:'Airline A owes ₱9.4M network-wide — ₱6.1M at MCIA, ₱2.0M at BPIA, ₱1.3M at LIA — the largest single exposure on the books.' },
+  { tag:'AI', q:'Which underserved route has the strongest forecasted demand next quarter?', mart:'ai', report:'ai-route-forecast', airport:'ALL', range:'quarter',
+    a:'Cebu–Northern Mindanao shows the strongest unmet demand: 14,000 passengers/quarter currently routed via Manila with no direct option.' },
+  { tag:'AI', q:'Summarise what changed at AIC yesterday and why.', mart:'ai', report:'ai-analyst-anomaly', airport:'ALL', range:'week',
+    a:'Network OTP dipped 1.1 pts on Airline B turnaround delays at MCIA; BPIA duty-free sales rose 9% on a cruise call; one tenant billing anomaly flagged at LIA, already routed to Finance.' },
+];
+const TAG_COLOR = { OPS:'#4285F4', REV:'#34A853', FIN:'#EA4335', AI:'#A142F4' };
 
 /* ============================= CHART HELPERS ============================= */
 
@@ -392,12 +532,13 @@ function cardWrap(title,inner,sub){
   return `<div class="card"><div class="card-t"><span>${title}</span>${sub?`<span class="ct-sub">${sub}</span>`:''}</div>${inner}</div>`;
 }
 function hbars(rows){
+  if(!rows.length) return `<div class="empty">No data for this selection.</div>`;
   const max = Math.max(...rows.map(r=>r.v));
   return `<div class="hbars">${rows.map(r=>`
     <div class="hbar-row">
       <div class="hl">${r.l}</div>
       <div class="hbar-track"><div class="hbar-fill" style="width:${(r.v/max*100).toFixed(0)}%; background:${COLORS[r.c]||COLORS.blue}"></div></div>
-      <div class="hbar-val">${r.v}</div>
+      <div class="hbar-val">${typeof r.v === 'number' ? (r.v>=1000? Math.round(r.v).toLocaleString() : r.v) : r.v}</div>
     </div>`).join('')}</div>`;
 }
 function vbars(cols,labels){
@@ -437,10 +578,13 @@ function table(headers,rows){
   }).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
-/* ============================= RENDER ============================= */
+/* ============================= STATE / RENDER ============================= */
 
 let currentMart = 'ops';
 let currentReport = MARTS[0].reports[0];
+let currentAirport = null;
+let currentRange = 'month';
+let activeAsk = null;
 
 function renderSidebar(){
   const sb = document.getElementById('sidebar');
@@ -454,41 +598,85 @@ function renderSidebar(){
     <div class="side-impact" data-mart="impact" onclick="setMart('impact')"><span class="sm-t">Impact &amp; Roadmap</span></div>`;
 }
 
+function renderAskBar(){
+  const el = document.getElementById('ask-qs');
+  const qs = ASK_QUESTIONS.map((q,i)=>({q,i})).filter(x=>x.q.mart===currentMart);
+  el.innerHTML = qs.map(({q,i})=>`
+    <div class="ask-q ${activeAsk===i?'active':''}" onclick="askQuestion(${i})">
+      <span class="qtag" style="background:${TAG_COLOR[q.tag]}">${q.tag}</span>${q.q}
+    </div>`).join('');
+}
+
+function askQuestion(i){
+  const q = ASK_QUESTIONS[i];
+  activeAsk = i;
+  currentMart = q.mart;
+  currentReport = q.report;
+  currentAirport = q.airport;
+  currentRange = q.range;
+  document.querySelectorAll('.side-mart,.side-impact').forEach(n=>n.classList.toggle('active', n.dataset.mart===currentMart));
+  renderAskBar();
+  renderReport();
+  document.getElementById('ask-answer-slot').innerHTML = `
+    <div class="ask-answer">
+      <span class="aa-icon">&#10022;</span>
+      <div class="aa-body">
+        <div class="aa-lbl">AI analyst</div>
+        <div class="aa-q">${q.q}</div>
+        ${q.a}
+      </div>
+      <span class="aa-close" onclick="clearAsk(event)">Dismiss &times;</span>
+    </div>`;
+}
+
+function clearAsk(e){ if(e) e.stopPropagation(); activeAsk=null; renderAskBar(); document.getElementById('ask-answer-slot').innerHTML=''; }
+
 function setMart(martId){
   currentMart = martId;
+  clearAsk();
   document.querySelectorAll('.side-mart,.side-impact').forEach(n=>n.classList.toggle('active', n.dataset.mart===martId));
   if(martId==='impact'){ renderImpact(); return; }
   const mart = MARTS.find(m=>m.id===martId);
   currentReport = mart.reports[0];
+  currentAirport = REPORTS[currentReport].defaultAirport;
   renderReport();
 }
 
 function setReport(reportId){
+  clearAsk();
   currentReport = reportId;
+  currentAirport = REPORTS[reportId].defaultAirport;
   renderReport();
 }
 
-function renderReport(){
+function onAirportChange(v){ currentAirport = v; renderReport(true); }
+function onRangeChange(v){ currentRange = v; renderReport(true); }
+
+function renderReport(keepAsk){
+  if(!keepAsk) { /* preserve ask banner across manual filter changes within same report */ }
   const r = REPORTS[currentReport];
   const mart = MARTS.find(m=>m.id===r.mart);
+  r._a = currentAirport;
+  r._self = r;
+  const d = r.data(currentAirport);
+  const srcKey = currentAirport==='ALL' ? 'ALL' : currentAirport==='BOTH' ? 'BOTH' : currentAirport;
+  const srcLabel = SRC_LABEL[srcKey] || SRC_LABEL.MCIA;
   const main = document.getElementById('main');
   main.innerHTML = `<div class="view active">
     <div class="rpt-header">
       <div class="rpt-title">${MART_LABEL[r.mart]} <span style="color:var(--muted-2); font-weight:400;">/ ${r.title}</span>${mart.phase2?'<span class="phase-tag p2">Phase 2</span>':'<span class="phase-tag">Phase 1</span>'}</div>
-      <div class="rpt-actions"><span class="rpt-btn">Share</span><span class="rpt-btn">Edit</span><span class="rpt-btn primary">View</span></div>
     </div>
     <div class="page-tabs">${mart.reports.map(id=>`<span class="page-tab ${id===currentReport?'active':''}" onclick="setReport('${id}')">${REPORTS[id].tab}</span>`).join('')}</div>
     <div class="filter-bar">
-      <div class="fctrl"><span class="fl">Date</span> Jul 1 &ndash; Jul 9, 2026 &#9662;</div>
-      <div class="fctrl"><span class="fl">Airport</span> ${r.airports.length>1?'All selected':r.airports[0]} &#9662;</div>
-      <div class="airport-chips">${['MCIA','BPIA','LIA'].map(a=>`<span class="achip ${r.airports.includes(a)?'on':''}">${a}</span>`).join('')}</div>
-      <div class="src-badge ${r.src==='live'?'live':''}">Source: <b>${r.srcLabel}</b></div>
+      <div class="fctrl"><span class="fl">Date</span>
+        <select onchange="onRangeChange(this.value)">${DATE_RANGES.map(dr=>`<option value="${dr.id}" ${dr.id===currentRange?'selected':''}>${dr.label}</option>`).join('')}</select>
+      </div>
+      <div class="fctrl"><span class="fl">Airport</span>
+        <select onchange="onAirportChange(this.value)">${r.airportOptions.map(o=>`<option value="${o.v}" ${o.v===currentAirport?'selected':''}>${o.label}</option>`).join('')}</select>
+      </div>
+      <div class="src-badge ${srcKey==='MCIA'?'live':''}">Source: <b>${srcLabel}</b></div>
     </div>
-    <div class="nl-wrap">
-      <div class="nl-bar"><span class="ic">&#10022;</span><input value="${r.nl.q}" readonly /></div>
-      <div class="nl-ans"><div class="lbl">Ask the data — AI analyst</div>${r.nl.a}</div>
-    </div>
-    <div class="rpt-canvas">${r.render()}</div>
+    <div class="rpt-canvas">${r.render(d, currentRange)}</div>
     <div class="decision"><span class="dl">Decision this enables</span><span class="dt">${r.decision}</span></div>
   </div>`;
 }
@@ -496,17 +684,18 @@ function renderReport(){
 function renderImpact(){
   const rows = Object.keys(REPORTS).map((id,i)=>{
     const r = REPORTS[id];
-    return [ {v:i+1,num:true}, MART_LABEL[r.mart].replace('&amp;','&'), r.title, r.airports.join(' + '), r.decision, MARTS.find(m=>m.id===r.mart).phase2?'Phase 2':'Phase 1' ];
+    const airportsLabel = r.airportOptions.map(o=>o.label).filter(l=>l!=='All Airports').join(' / ');
+    return [ i+1, MART_LABEL[r.mart].replace('&amp;','&'), r.title + ' — ' + r.tab, airportsLabel, r.decision, MARTS.find(m=>m.id===r.mart).phase2?'Phase 2':'Phase 1' ];
   });
   document.getElementById('main').innerHTML = `<div class="view active"><div class="impact-wrap">
     <div class="impact-h">Impact &amp; Roadmap</div>
     <div class="impact-sub">Fifteen reports across four marts, covering all three airports — and the business decision each one enables.</div>
     <table class="impact"><thead><tr><th>#</th><th>Mart</th><th>Report</th><th>Airports</th><th>Decision it enables</th><th>Phase</th></tr></thead>
-    <tbody>${rows.map(r=>`<tr><td class="num">${r[0].v}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table>
+    <tbody>${rows.map(r=>`<tr><td class="num">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}</tbody></table>
 
     <div class="roadmap">
       <div class="rm-card p1"><div class="rmt">Now · Phase 1</div><div class="rmh">13 reports live on BigQuery + Looker Studio</div>
-        <ul><li>Ops, Revenue and Finance marts, all three airports</li><li>MCIA live via AODB, SAP, POS — BPIA &amp; LIA via daily SFTP files</li><li>Natural-language querying available on every report</li></ul></div>
+        <ul><li>Ops, Revenue and Finance marts, all three airports</li><li>MCIA live via AODB, SAP, POS — BPIA &amp; LIA via daily SFTP files</li><li>Every filter and the Ask AIC feature work across all three airports</li></ul></div>
       <div class="rm-card p2"><div class="rmt">Next · Phase 2</div><div class="rmh">2 reports — AI &amp; Intelligence mart</div>
         <ul><li>Route development, forecasting, sentiment and anomaly alerts</li><li>Runs on the same warehouse — no new platform required</li><li>AI analyst reaches the whole leadership team, not just dashboard users</li></ul></div>
     </div>
@@ -514,6 +703,8 @@ function renderImpact(){
 }
 
 renderSidebar();
+renderAskBar();
+currentAirport = REPORTS[currentReport].defaultAirport;
 setMart('ops');
 </script>
 </body>
